@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rodreck Ogalah — Data Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #1a1a24;
+  --surface: #16161f;
+  --border: #2a2a3a;
+  --text: #e4e4ec;
+  --text-muted: #8888a0;
+  --accent: #00d4aa;
+  --accent2: #00b894;
+  --accent-glow: rgba(0, 212, 170, 0.15);
+  --orange: #ff8c42;
+  --purple: #a78bfa;
+  --blue: #60a5fa;
+  --pink: #f472b6;
+  --yellow: #fbbf24;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* ── GRID BACKGROUND ── */
+.grid-bg {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,170,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,170,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(10,10,15,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 48px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav-logo {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: -0.5px;
+}
+
+.nav-logo span { color: var(--text-muted); font-weight: 400; }
+
+.nav-links { display: flex; gap: 32px; }
+
+.nav-links a {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  letter-spacing: 0.5px;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--accent); }
+
+/* ── HERO ── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 48px 80px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-content { max-width: 780px; }
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-glow);
+  border: 1px solid rgba(0,212,170,0.2);
+  padding: 6px 16px;
+  border-radius: 24px;
+  margin-bottom: 28px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.hero-tag .pulse {
+  width: 8px; height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(0,212,170,0.4); }
+  50% { opacity: 0.7; box-shadow: 0 0 0 8px rgba(0,212,170,0); }
+}
+
+.hero h1 {
+  font-size: clamp(42px, 6vw, 72px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 8px;
+  animation: fadeUp 0.8s ease 0.1s both;
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-tagline {
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 500;
+  color: var(--text-muted);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+  animation: fadeUp 0.8s ease 0.15s both;
+}
+
+.hero-desc {
+  font-size: 18px;
+  color: var(--text-muted);
+  max-width: 580px;
+  line-height: 1.7;
+  margin-bottom: 40px;
+  font-weight: 400;
+  animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s ease 0.3s both;
+}
+
+.btn {
+  padding: 14px 32px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s;
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 30px rgba(0,212,170,0.2);
+}
+
+.btn-primary:hover {
+  box-shadow: 0 0 50px rgba(0,212,170,0.35);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── HERO VISUAL ── */
+.hero-pipeline {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.12;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+  color: var(--accent);
+  line-height: 2.2;
+  white-space: pre;
+  pointer-events: none;
+  animation: fadeUp 1s ease 0.5s both;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ── SECTIONS ── */
+section {
+  padding: 100px 48px;
+  position: relative;
+  z-index: 1;
+}
+
+.section-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.section-title {
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 800;
+  letter-spacing: -1.5px;
+  margin-bottom: 20px;
+  line-height: 1.1;
+}
+
+.section-desc {
+  font-size: 16px;
+  color: var(--text-muted);
+  max-width: 560px;
+  margin-bottom: 56px;
+}
+
+/* ── TECH STACK ── */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.stack-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 32px;
+  transition: all 0.4s;
+  position: relative;
+  overflow: hidden;
+}
+
+.stack-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 3px;
+  border-radius: 16px 16px 0 0;
+}
+
+.stack-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--blue)); }
+.stack-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
+.stack-card:nth-child(3)::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+
+.stack-card:hover {
+  border-color: rgba(0,212,170,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.stack-icon {
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.stack-card h3 {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  letter-spacing: -0.3px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-tag {
+  padding: 6px 14px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  transition: all 0.3s;
+}
+
+.tech-tag:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-glow);
+}
+
+/* ── PROJECTS ── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: all 0.4s;
+  position: relative;
+}
+
+.project-card:hover {
+  border-color: rgba(0,212,170,0.3);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.project-visual {
+  height: 180px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 1.8;
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:nth-child(1) .project-visual {
+  background: linear-gradient(135deg, rgba(0,212,170,0.08), rgba(96,165,250,0.08));
+}
+.project-card:nth-child(2) .project-visual {
+  background: linear-gradient(135deg, rgba(255,140,66,0.08), rgba(251,191,36,0.08));
+}
+.project-card:nth-child(3) .project-visual {
+  background: linear-gradient(135deg, rgba(167,139,250,0.08), rgba(244,114,182,0.08));
+}
+.project-card:nth-child(4) .project-visual {
+  background: linear-gradient(135deg, rgba(96,165,250,0.08), rgba(0,212,170,0.08));
+}
+
+.pipeline-diagram {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pipe-node {
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.pipe-arrow {
+  color: var(--text-muted);
+  font-size: 16px;
+  opacity: 0.5;
+}
+
+.pipe-s3 { background: rgba(0,212,170,0.15); color: var(--accent); border: 1px solid rgba(0,212,170,0.25); }
+.pipe-glue { background: rgba(255,140,66,0.15); color: var(--orange); border: 1px solid rgba(255,140,66,0.25); }
+.pipe-dbt { background: rgba(167,139,250,0.15); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+.pipe-red { background: rgba(96,165,250,0.15); color: var(--blue); border: 1px solid rgba(96,165,250,0.25); }
+.pipe-dash { background: rgba(244,114,182,0.15); color: var(--pink); border: 1px solid rgba(244,114,182,0.25); }
+.pipe-air { background: rgba(251,191,36,0.15); color: var(--yellow); border: 1px solid rgba(251,191,36,0.25); }
+
+.project-body { padding: 28px; }
+
+.project-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.project-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: -0.3px;
+}
+
+.project-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+
+.project-techs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.project-techs span {
+  padding: 4px 10px;
+  background: rgba(255,255,255,0.04);
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* ── ARCHITECTURE ── */
+.arch-section {
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.arch-diagram {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 48px;
+  position: relative;
+  overflow: hidden;
+}
+
+.arch-diagram::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,170,0.02) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,170,0.02) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.arch-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+
+.arch-node {
+  padding: 20px 28px;
+  border-radius: 12px;
+  text-align: center;
+  min-width: 120px;
+  transition: transform 0.3s;
+}
+
+.arch-node:hover { transform: scale(1.05); }
+
+.arch-node .icon { font-size: 24px; margin-bottom: 8px; }
+
+.arch-node .label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.arch-node .sublabel {
+  font-size: 10px;
+  opacity: 0.6;
+  margin-top: 2px;
+}
+
+.arch-connector {
+  font-size: 24px;
+  color: var(--text-muted);
+  opacity: 0.3;
+}
+
+.node-ingest { background: rgba(0,212,170,0.1); color: var(--accent); border: 1px solid rgba(0,212,170,0.2); }
+.node-store { background: rgba(96,165,250,0.1); color: var(--blue); border: 1px solid rgba(96,165,250,0.2); }
+.node-transform { background: rgba(167,139,250,0.1); color: var(--purple); border: 1px solid rgba(167,139,250,0.2); }
+.node-warehouse { background: rgba(255,140,66,0.1); color: var(--orange); border: 1px solid rgba(255,140,66,0.2); }
+.node-serve { background: rgba(244,114,182,0.1); color: var(--pink); border: 1px solid rgba(244,114,182,0.2); }
+
+.arch-caption {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* ── ABOUT ── */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.about-text p {
+  font-size: 16px;
+  color: var(--text-muted);
+  line-height: 1.8;
+  margin-bottom: 20px;
+}
+
+.about-text strong { color: var(--text); }
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s;
+}
+
+.stat-card:hover {
+  border-color: rgba(0,212,170,0.3);
+  transform: translateY(-2px);
+}
+
+.stat-num {
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  background: linear-gradient(135deg, var(--accent), var(--blue));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+/* ── CONTACT ── */
+.contact-section { background: var(--bg2); border-top: 1px solid var(--border); }
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+
+.contact-info h3 {
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.contact-info p {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+
+.contact-links { display: flex; flex-direction: column; gap: 16px; }
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+.contact-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-glow);
+}
+
+.contact-link .link-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+}
+
+.form-group { margin-bottom: 20px; }
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  font-family: inherit;
+  transition: border-color 0.3s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--accent);
+}
+
+.form-group textarea { height: 120px; resize: vertical; }
+
+.btn-submit {
+  width: 100%;
+  padding: 16px;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-submit:hover {
+  box-shadow: 0 0 40px rgba(0,212,170,0.3);
+  transform: translateY(-2px);
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 40px 48px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+footer p {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav { padding: 0 24px; }
+  .nav-links { display: none; }
+  section, .hero { padding-left: 24px; padding-right: 24px; }
+  .hero-pipeline { display: none; }
+  .about-grid, .contact-grid { grid-template-columns: 1fr; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .arch-flow { flex-direction: column; }
+  .arch-connector { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">R.O <span>// portfolio</span></a>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#stack">Tech Stack</a>
+    <a href="#projects">Projects</a>
+    <a href="#architecture">Architecture</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">
+      <span class="pulse"></span>
+      Open to opportunities
+    </div>
+    <h1>Rodreck Ogalah</h1>
+    <p class="hero-tagline">Cloud-Focused Data Engineer</p>
+    <p class="hero-desc">
+      Building scalable AWS-based data pipelines, analytics platforms, and enterprise reporting solutions. Passionate about turning raw data into reliable, actionable insights.
+    </p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+    </div>
+  </div>
+  <div class="hero-pipeline">
+┌──────────────┐
+│  API Source   │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│   S3 Lake    │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│  Glue / dbt  │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│   Redshift   │
+└──────┬───────┘
+       │
+       ▼
+┌──────────────┐
+│  Dashboard   │
+└──────────────┘</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <span class="section-tag">// about me</span>
+  <h2 class="section-title">Engineering Data<br>at Scale</h2>
+  <p class="section-desc">My story, my numbers, and what drives me.</p>
+
+  <div class="about-grid">
+    <div class="about-text">
+      <p>
+        I'm a <strong>data engineer</strong> with hands-on experience designing and building
+        <strong>cloud-native data infrastructure on AWS</strong>. My background spans
+        end-to-end pipeline development, data warehouse optimisation, and analytics engineering.
+      </p>
+      <p>
+        From ingesting raw API data into S3 to transforming it with <strong>dbt and Airflow</strong>,
+        and serving insights through <strong>Redshift and Power BI</strong> — I focus on building
+        systems that are reliable, performant, and easy to maintain.
+      </p>
+      <p>
+        I'm particularly interested in <strong>fintech data platforms</strong>, reconciliation logic,
+        and the intersection of engineering thinking with business impact.
+      </p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-num">AWS</div>
+        <div class="stat-label">Primary Cloud</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">5+</div>
+        <div class="stat-label">Pipeline Projects</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">SQL</div>
+        <div class="stat-label">Core Language</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">dbt</div>
+        <div class="stat-label">Transform Layer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section id="stack" style="background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+  <span class="section-tag">// tech stack</span>
+  <h2 class="section-title">Tools & Technologies</h2>
+  <p class="section-desc">The infrastructure powering my data solutions.</p>
+
+  <div class="stack-grid">
+    <div class="stack-card">
+      <div class="stack-icon">☁️</div>
+      <h3>Cloud & Infrastructure</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">AWS</span>
+        <span class="tech-tag">EC2</span>
+        <span class="tech-tag">S3</span>
+        <span class="tech-tag">IAM</span>
+        <span class="tech-tag">Redshift</span>
+        <span class="tech-tag">Glue</span>
+        <span class="tech-tag">Lambda</span>
+        <span class="tech-tag">CloudWatch</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">⚙️</div>
+      <h3>Data Engineering</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">SQL</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">ETL/ELT</span>
+        <span class="tech-tag">dbt</span>
+        <span class="tech-tag">Airflow</span>
+        <span class="tech-tag">REST APIs</span>
+        <span class="tech-tag">Data Modelling</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">📊</div>
+      <h3>Analytics & Reporting</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Power BI</span>
+        <span class="tech-tag">SAP Data</span>
+        <span class="tech-tag">Data Warehousing</span>
+        <span class="tech-tag">Snowflake</span>
+        <span class="tech-tag">Dashboards</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <span class="section-tag">// featured projects</span>
+  <h2 class="section-title">Built to Scale</h2>
+  <p class="section-desc">Real engineering work — pipelines, optimisations, and architecture.</p>
+
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="pipeline-diagram">
+          <span class="pipe-node pipe-s3">API</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-s3">S3</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-glue">Glue</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-red">Redshift</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-dash">BI</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">Pipeline</div>
+        <h3>AWS End-to-End Data Pipeline</h3>
+        <p>Designed and built a complete data pipeline from API ingestion through S3 staging, Glue transformations, to Redshift warehouse with BI layer.</p>
+        <div class="project-techs">
+          <span>AWS</span><span>S3</span><span>Glue</span><span>Redshift</span><span>Python</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="pipeline-diagram">
+          <span class="pipe-node pipe-air">Airflow</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-dbt">dbt</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-red">Models</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-dash">Tests</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">Modernisation</div>
+        <h3>dbt + Airflow Modernisation</h3>
+        <p>Migrated legacy transformation logic into version-controlled dbt models orchestrated by Airflow, improving reliability and team velocity.</p>
+        <div class="project-techs">
+          <span>dbt</span><span>Airflow</span><span>SQL</span><span>Git</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="pipeline-diagram">
+          <span class="pipe-node pipe-dbt">REST API</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-s3">Lambda</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-red">S3</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-air">Lake</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">Ingestion</div>
+        <h3>API Ingestion Pipelines</h3>
+        <p>Built automated data ingestion from multiple REST APIs with error handling, rate limiting, and incremental load patterns.</p>
+        <div class="project-techs">
+          <span>Python</span><span>Lambda</span><span>S3</span><span>APIs</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-visual">
+        <div class="pipeline-diagram">
+          <span class="pipe-node pipe-red">Queries</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-s3">Sort Keys</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-air">Dist Keys</span>
+          <span class="pipe-arrow">→</span>
+          <span class="pipe-node pipe-dash">⚡</span>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-label">Performance</div>
+        <h3>Redshift Optimisation</h3>
+        <p>Analysed query patterns and optimised table design with sort keys, distribution styles, and materialized views for dramatic speed improvements.</p>
+        <div class="project-techs">
+          <span>Redshift</span><span>SQL</span><span>Performance</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARCHITECTURE -->
+<section id="architecture" class="arch-section">
+  <span class="section-tag">// architecture thinking</span>
+  <h2 class="section-title">How I Build</h2>
+  <p class="section-desc">A typical data platform architecture I design and implement.</p>
+
+  <div class="arch-diagram">
+    <div class="arch-flow">
+      <div class="arch-node node-ingest">
+        <div class="icon">📡</div>
+        <div class="label">Ingestion</div>
+        <div class="sublabel">APIs / Events</div>
+      </div>
+      <div class="arch-connector">→</div>
+      <div class="arch-node node-store">
+        <div class="icon">🪣</div>
+        <div class="label">Storage</div>
+        <div class="sublabel">S3 Data Lake</div>
+      </div>
+      <div class="arch-connector">→</div>
+      <div class="arch-node node-transform">
+        <div class="icon">🔄</div>
+        <div class="label">Transform</div>
+        <div class="sublabel">dbt / Glue</div>
+      </div>
+      <div class="arch-connector">→</div>
+      <div class="arch-node node-warehouse">
+        <div class="icon">🏗️</div>
+        <div class="label">Warehouse</div>
+        <div class="sublabel">Redshift</div>
+      </div>
+      <div class="arch-connector">→</div>
+      <div class="arch-node node-serve">
+        <div class="icon">📊</div>
+        <div class="label">Serve</div>
+        <div class="sublabel">Power BI</div>
+      </div>
+    </div>
+    <p class="arch-caption">Orchestrated by Airflow · Monitored via CloudWatch · Version-controlled in Git</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <span class="section-tag">// get in touch</span>
+  <h2 class="section-title">Let's Connect</h2>
+  <p class="section-desc">Open to data engineering roles, freelance projects, and collaborations.</p>
+
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>Reach out directly</h3>
+      <p>Whether you're looking for a data engineer, have a pipeline challenge, or just want to talk data — I'd love to hear from you.</p>
+      <div class="contact-links">
+        <a href="mailto:ogalahrodreck@yahoo.com" class="contact-link">
+          <span class="link-icon" style="background: rgba(0,212,170,0.1); color: var(--accent);">✉️</span>
+          ogalahrodreck@yahoo.com
+        </a>
+        <a href="https://github.com/Ogalah" class="contact-link">
+          <span class="link-icon" style="background: rgba(167,139,250,0.1); color: var(--purple);">⌨️</span>
+          github.com/Ogalah
+        </a>
+        <a href="https://www.linkedin.com/in/ogalah" class="contact-link">
+          <span class="link-icon" style="background: rgba(96,165,250,0.1); color: var(--blue);">💼</span>
+          linkedin.com/in/ogalah
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="you@company.com">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+      </div>
+      <button class="btn-submit">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Rodreck Ogalah · Built with precision · © 2026</p>
+  <p><a href="#"> ↑ Back to top</a></p>
+</footer>
+
+</body>
+</html>
