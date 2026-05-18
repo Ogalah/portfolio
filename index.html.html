@@ -290,6 +290,7 @@ section {
 .stack-card:nth-child(1)::before { background: linear-gradient(90deg, var(--accent), var(--blue)); }
 .stack-card:nth-child(2)::before { background: linear-gradient(90deg, var(--orange), var(--yellow)); }
 .stack-card:nth-child(3)::before { background: linear-gradient(90deg, var(--purple), var(--pink)); }
+.stack-card:nth-child(4)::before { background: linear-gradient(90deg, var(--blue), var(--purple)); }
 
 .stack-card:hover {
   border-color: rgba(0,212,170,0.3);
@@ -805,7 +806,7 @@ footer a {
       </p>
       <p>
         From ingesting raw API data into S3 to transforming it with <strong>dbt and Airflow</strong>,
-        and serving insights through <strong>Redshift and Power BI</strong> — I focus on building
+        and serving insights through <strong>Redshift and SAS Viya</strong> — I focus on building
         systems that are reliable, performant, and easy to maintain.
       </p>
       <p>
@@ -872,11 +873,21 @@ footer a {
       <div class="stack-icon">📊</div>
       <h3>Analytics & Reporting</h3>
       <div class="tech-tags">
-        <span class="tech-tag">Power BI</span>
+        <span class="tech-tag">SAS Viya</span>
         <span class="tech-tag">SAP Data</span>
         <span class="tech-tag">Data Warehousing</span>
         <span class="tech-tag">Snowflake</span>
         <span class="tech-tag">Dashboards</span>
+      </div>
+    </div>
+    <div class="stack-card">
+      <div class="stack-icon">🛡️</div>
+      <h3>Administration</h3>
+      <div class="tech-tags">
+        <span class="tech-tag">Database Admin</span>
+        <span class="tech-tag">SAS Viya Administration</span>
+        <span class="tech-tag">User Management</span>
+        <span class="tech-tag">Performance Tuning</span>
       </div>
     </div>
   </div>
@@ -1016,7 +1027,7 @@ footer a {
       <div class="arch-node node-serve">
         <div class="icon">📊</div>
         <div class="label">Serve</div>
-        <div class="sublabel">Power BI</div>
+        <div class="sublabel">SAS Viya</div>
       </div>
     </div>
     <p class="arch-caption">Orchestrated by Airflow · Monitored via CloudWatch · Version-controlled in Git</p>
@@ -1046,22 +1057,27 @@ footer a {
           <span class="link-icon" style="background: rgba(96,165,250,0.1); color: var(--blue);">💼</span>
           linkedin.com/in/ogalah
         </a>
+        <a href="https://wa.me/27846529265" class="contact-link" target="_blank">
+          <span class="link-icon" style="background: rgba(37,211,102,0.1); color: #25d366;">💬</span>
+          WhatsApp · +27 84 652 9265
+        </a>
       </div>
     </div>
-    <div class="contact-form">
+    <div class="contact-form" id="contactForm">
       <div class="form-group">
         <label>Name</label>
-        <input type="text" placeholder="Your name">
+        <input type="text" id="formName" placeholder="Your name" required>
       </div>
       <div class="form-group">
         <label>Email</label>
-        <input type="email" placeholder="you@company.com">
+        <input type="email" id="formEmail" placeholder="you@company.com" required>
       </div>
       <div class="form-group">
         <label>Message</label>
-        <textarea placeholder="Tell me about your project or opportunity..."></textarea>
+        <textarea id="formMsg" placeholder="Tell me about your project or opportunity..." required></textarea>
       </div>
-      <button class="btn-submit">Send Message →</button>
+      <button class="btn-submit" id="sendBtn" onclick="sendMessage()">Send Message →</button>
+      <p id="formStatus" style="text-align:center; margin-top:14px; font-size:13px; color:var(--accent); display:none;"></p>
     </div>
   </div>
 </section>
@@ -1071,6 +1087,41 @@ footer a {
   <p>Rodreck Ogalah · Built with precision · © 2026</p>
   <p><a href="#"> ↑ Back to top</a></p>
 </footer>
+
+<script>
+function sendMessage() {
+  const name = document.getElementById('formName').value.trim();
+  const email = document.getElementById('formEmail').value.trim();
+  const msg = document.getElementById('formMsg').value.trim();
+  const status = document.getElementById('formStatus');
+  const btn = document.getElementById('sendBtn');
+
+  if (!name || !email || !msg) {
+    status.style.display = 'block';
+    status.style.color = '#ff6b6b';
+    status.textContent = 'Please fill in all fields.';
+    return;
+  }
+
+  const subject = encodeURIComponent('Portfolio Contact from ' + name);
+  const body = encodeURIComponent(
+    'Name: ' + name + '\nEmail: ' + email + '\n\nMessage:\n' + msg
+  );
+
+  window.location.href = 'mailto:ogalahrodreck@yahoo.com?subject=' + subject + '&body=' + body;
+
+  btn.textContent = 'Opening Mail Client...';
+  btn.style.background = '#25d366';
+  status.style.display = 'block';
+  status.style.color = 'var(--accent)';
+  status.textContent = '✓ Your email client should open now. Thank you!';
+
+  setTimeout(() => {
+    btn.textContent = 'Send Message →';
+    btn.style.background = '';
+  }, 3000);
+}
+</script>
 
 </body>
 </html>
